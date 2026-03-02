@@ -4,9 +4,8 @@ import { createServerFn } from "@tanstack/react-start"
 
 export const subscribe = createServerFn({
     method: 'POST',
-    response: 'raw'
 })
-    .validator((data: {
+    .inputValidator((data: {
         email: string;
         subscribed: boolean
         data?: Record<string, any> }) => data
