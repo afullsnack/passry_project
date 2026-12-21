@@ -80,7 +80,7 @@ export default function WelcomeScreen() {
                 labelProps={{ size: "lg", weight: "bold" }}
                 containerStyle={$skipIconContainer}
                 onPress={() => {
-                  router.push("/onboard")
+                  router.push("/settings/account")
                 }}
               />
 

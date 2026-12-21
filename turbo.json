@@ -40,6 +40,9 @@
     },
     "lint": {
       "outputs": []
+    },
+    "clean": {
+      "outputs": []
     }
   }
 }

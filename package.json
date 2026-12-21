@@ -12,6 +12,8 @@
     "dev:web": "turbo dev --parallel --filter=@passry/api --filter=@passry/web",
     "dev:mobile:android": "turbo dev --parallel --filter=@passry/api --filter=@passry/mobile",
     "start:api": "pnpm run --filter @passry/api start",
+    "clean": "git clean -xdf .turbo node_modules",
+    "clean:all": "turbo clean",
     "db:generate": "pnpm run --filter @passry/api db:generate",
     "db:migrate": "pnpm run --filter @passry/api db:migrate",
     "migrate:api:db": "pnpm run db:migrate",

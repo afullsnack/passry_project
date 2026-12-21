@@ -1,4 +1,4 @@
-import { Card, Screen, Text, TextField } from "@/components"
+import { Card, Screen } from "@/components"
 import ExploreStickyHeader from "@/components/StickyHeader/Explore"
 import { ThemedStyle } from "@/theme"
 import { useAppTheme } from "@/utils/useAppTheme"
@@ -15,22 +15,24 @@ export default function HomeScreen() {
       preset="auto"
       ScrollViewProps={{
         scrollEnabled: true,
-        stickyHeaderIndices: [0],
-        StickyHeaderComponent: () => [
-          <ExploreStickyHeader key={1} logo={passryLogoText} />,
-          <View key={2} style={themed($screenContainer)}>
-            {Array.from({ length: 25 }).map((_, index) => (
-              <Card key={index} style={{ marginVertical: 8, shadowOpacity: 0.4 }}>
-                <View></View>
-              </Card>
-            ))}
-          </View>,
-        ],
-        stickyHeaderHiddenOnScroll: true,
-        invertStickyHeaders: false,
-        contentContainerStyle: themed($container),
+        // stickyHeaderIndices: [0],
+        // StickyHeaderComponent: () => [
+
+        // ],
+        // stickyHeaderHiddenOnScroll: true,
+        // invertStickyHeaders: false,
       }}
-    ></Screen>
+      contentContainerStyle={themed($container)}
+    >
+      <ExploreStickyHeader key={1} logo={passryLogoText} />
+      <View key={2} style={themed($screenContainer)}>
+        {Array.from({ length: 25 }).map((_, index) => (
+          <Card key={index} style={{ marginVertical: 8, shadowOpacity: 0.4 }}>
+            <View></View>
+          </Card>
+        ))}
+      </View>
+    </Screen>
   )
 }
 
@@ -42,7 +44,7 @@ const $screenContainer: ThemedStyle<ViewStyle> = ({ spacing }) => ({
   padding: spacing.md,
 })
 
-const $container: ThemedStyle<ViewStyle> = ({ colors, spacing }) => ({
+const $container: ThemedStyle<ViewStyle> = ({ colors }) => ({
   // flex: 1,
   backgroundColor: colors.background,
 })

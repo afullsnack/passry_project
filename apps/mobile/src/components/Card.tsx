@@ -201,7 +201,7 @@ export function Card(props: CardProps) {
   return (
     <Wrapper
       style={$containerStyle}
-      activeOpacity={0.8}
+      activeOpacity={0.4}
       accessibilityRole={isPressable ? "button" : undefined}
       {...WrapperProps}
     >

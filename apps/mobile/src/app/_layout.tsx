@@ -52,7 +52,7 @@ export default function Root() {
       if (loaded) {
         SplashScreen.hideAsync()
       }
-    }, 1000 * 2)
+    }, 1000)
 
     return () => clearTimeout(timeout)
   }, [loaded])
