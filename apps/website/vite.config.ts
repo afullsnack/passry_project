@@ -6,7 +6,6 @@ import viteReact from '@vitejs/plugin-react'
 
 const config = defineConfig({
   plugins: [
-    // this is the plugin that enables path aliases
     viteTsConfigPaths({
       projects: ['./tsconfig.json'],
     }),
@@ -14,6 +13,23 @@ const config = defineConfig({
     tanstackStart(),
     viteReact(),
   ],
+  build: {
+    rollupOptions: {
+      input: {
+        index: './index.html',
+      },
+    },
+  },
+  environments: {
+    server: {
+      build: {
+        rollupOptions: {
+          input: './src/server.ts',
+        },
+        ssr: true,
+      },
+    },
+  },
 })
 
 export default config

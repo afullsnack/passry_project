@@ -36,17 +36,19 @@ import {
   type ColumnDef,
   type ColumnFiltersState,
   flexRender,
-  getCoreRowModel,
-  getFacetedRowModel,
-  getFacetedUniqueValues,
-  getFilteredRowModel,
-  getPaginationRowModel,
-  getSortedRowModel,
   type Row,
   type SortingState,
-  useReactTable,
+  useTable,
   type VisibilityState,
 } from '@tanstack/react-table'
+import {
+  createCoreRowModel,
+  createFilteredRowModel,
+  createFacetedRowModel,
+  createFacetedUniqueValues,
+  createPaginatedRowModel,
+  createSortedRowModel,
+} from '@tanstack/table-core'
 import { Area, AreaChart, CartesianGrid, XAxis } from 'recharts'
 import { toast } from 'sonner'
 import { z } from 'zod'
@@ -359,7 +361,7 @@ export function DataTable({
     [data],
   )
 
-  const table = useReactTable({
+  const table = useTable({
     data,
     columns,
     state: {
@@ -376,12 +378,12 @@ export function DataTable({
     onColumnFiltersChange: setColumnFilters,
     onColumnVisibilityChange: setColumnVisibility,
     onPaginationChange: setPagination,
-    getCoreRowModel: getCoreRowModel(),
-    getFilteredRowModel: getFilteredRowModel(),
-    getPaginationRowModel: getPaginationRowModel(),
-    getSortedRowModel: getSortedRowModel(),
-    getFacetedRowModel: getFacetedRowModel(),
-    getFacetedUniqueValues: getFacetedUniqueValues(),
+    getCoreRowModel: createCoreRowModel(),
+    getFilteredRowModel: createFilteredRowModel(),
+    getPaginationRowModel: createPaginatedRowModel(),
+    getSortedRowModel: createSortedRowModel(),
+    getFacetedRowModel: createFacetedRowModel(),
+    getFacetedUniqueValues: createFacetedUniqueValues(),
   })
 
   function handleDragEnd(event: DragEndEvent) {

@@ -9,79 +9,39 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as DiscoverRouteImport } from './routes/discover'
-import { Route as AuthedRouteRouteImport } from './routes/_authed/route'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AuthedTeamRouteImport } from './routes/_authed/team'
-import { Route as AuthedStatsRouteImport } from './routes/_authed/stats'
-import { Route as AuthedProfileRouteImport } from './routes/_authed/profile'
-import { Route as AuthedExploreRouteImport } from './routes/_authed/explore'
-import { Route as AuthedEventsRouteImport } from './routes/_authed/events'
-import { Route as AuthedAnalyticsRouteImport } from './routes/_authed/analytics'
-import { Route as AuthVerify_codeRouteImport } from './routes/_auth/verify_code'
-import { Route as AuthSignupRouteImport } from './routes/_auth/signup'
+import { Route as AuthedRouteRouteImport } from './routes/_authed/route'
+import { Route as DiscoverRouteImport } from './routes/discover'
 import { Route as AuthLoginRouteImport } from './routes/_auth/login'
-import { Route as AuthedEventsIndexRouteImport } from './routes/_authed/events.index'
-import { Route as AuthedEventsNewRouteImport } from './routes/_authed/events.new'
-import { Route as AuthedEventsIdRouteImport } from './routes/_authed/events.$id'
-import { Route as AuthedSettingsSettingsRouteImport } from './routes/_authed/_settings/settings'
+import { Route as AuthSignupRouteImport } from './routes/_auth/signup'
+import { Route as AuthVerify_codeRouteImport } from './routes/_auth/verify_code'
+import { Route as AuthedAnalyticsRouteImport } from './routes/_authed/analytics'
+import { Route as AuthedEventsRouteImport } from './routes/_authed/events'
+import { Route as AuthedExploreRouteImport } from './routes/_authed/explore'
+import { Route as AuthedProfileRouteImport } from './routes/_authed/profile'
+import { Route as AuthedStatsRouteImport } from './routes/_authed/stats'
+import { Route as AuthedTeamRouteImport } from './routes/_authed/team'
 import { Route as AuthEIdRouteImport } from './routes/_auth/e/$id'
-import { Route as AuthedSettingsSettingsPreferencesRouteImport } from './routes/_authed/_settings/settings.preferences'
-import { Route as AuthedSettingsSettingsPaymentRouteImport } from './routes/_authed/_settings/settings.payment'
+import { Route as AuthedSettingsSettingsRouteImport } from './routes/_authed/_settings/settings'
+import { Route as AuthedEventsIndexRouteImport } from './routes/_authed/events.index'
+import { Route as AuthedEventsIdRouteImport } from './routes/_authed/events.$id'
+import { Route as AuthedEventsNewRouteImport } from './routes/_authed/events.new'
 import { Route as AuthedSettingsSettingsAccountRouteImport } from './routes/_authed/_settings/settings.account'
+import { Route as AuthedSettingsSettingsPaymentRouteImport } from './routes/_authed/_settings/settings.payment'
+import { Route as AuthedSettingsSettingsPreferencesRouteImport } from './routes/_authed/_settings/settings.preferences'
 
-const DiscoverRoute = DiscoverRouteImport.update({
-  id: '/discover',
-  path: '/discover',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthedRouteRoute = AuthedRouteRouteImport.update({
   id: '/_authed',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthedTeamRoute = AuthedTeamRouteImport.update({
-  id: '/team',
-  path: '/team',
-  getParentRoute: () => AuthedRouteRoute,
-} as any)
-const AuthedStatsRoute = AuthedStatsRouteImport.update({
-  id: '/stats',
-  path: '/stats',
-  getParentRoute: () => AuthedRouteRoute,
-} as any)
-const AuthedProfileRoute = AuthedProfileRouteImport.update({
-  id: '/profile',
-  path: '/profile',
-  getParentRoute: () => AuthedRouteRoute,
-} as any)
-const AuthedExploreRoute = AuthedExploreRouteImport.update({
-  id: '/explore',
-  path: '/explore',
-  getParentRoute: () => AuthedRouteRoute,
-} as any)
-const AuthedEventsRoute = AuthedEventsRouteImport.update({
-  id: '/events',
-  path: '/events',
-  getParentRoute: () => AuthedRouteRoute,
-} as any)
-const AuthedAnalyticsRoute = AuthedAnalyticsRouteImport.update({
-  id: '/analytics',
-  path: '/analytics',
-  getParentRoute: () => AuthedRouteRoute,
-} as any)
-const AuthVerify_codeRoute = AuthVerify_codeRouteImport.update({
-  id: '/_auth/verify_code',
-  path: '/verify_code',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthSignupRoute = AuthSignupRouteImport.update({
-  id: '/_auth/signup',
-  path: '/signup',
+const DiscoverRoute = DiscoverRouteImport.update({
+  id: '/discover',
+  path: '/discover',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthLoginRoute = AuthLoginRouteImport.update({
@@ -89,24 +49,44 @@ const AuthLoginRoute = AuthLoginRouteImport.update({
   path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthedEventsIndexRoute = AuthedEventsIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => AuthedEventsRoute,
+const AuthSignupRoute = AuthSignupRouteImport.update({
+  id: '/_auth/signup',
+  path: '/signup',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const AuthedEventsNewRoute = AuthedEventsNewRouteImport.update({
-  id: '/new',
-  path: '/new',
-  getParentRoute: () => AuthedEventsRoute,
+const AuthVerify_codeRoute = AuthVerify_codeRouteImport.update({
+  id: '/_auth/verify_code',
+  path: '/verify_code',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const AuthedEventsIdRoute = AuthedEventsIdRouteImport.update({
-  id: '/$id',
-  path: '/$id',
-  getParentRoute: () => AuthedEventsRoute,
+const AuthedAnalyticsRoute = AuthedAnalyticsRouteImport.update({
+  id: '/analytics',
+  path: '/analytics',
+  getParentRoute: () => AuthedRouteRoute,
 } as any)
-const AuthedSettingsSettingsRoute = AuthedSettingsSettingsRouteImport.update({
-  id: '/_settings/settings',
-  path: '/settings',
+const AuthedEventsRoute = AuthedEventsRouteImport.update({
+  id: '/events',
+  path: '/events',
+  getParentRoute: () => AuthedRouteRoute,
+} as any)
+const AuthedExploreRoute = AuthedExploreRouteImport.update({
+  id: '/explore',
+  path: '/explore',
+  getParentRoute: () => AuthedRouteRoute,
+} as any)
+const AuthedProfileRoute = AuthedProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => AuthedRouteRoute,
+} as any)
+const AuthedStatsRoute = AuthedStatsRouteImport.update({
+  id: '/stats',
+  path: '/stats',
+  getParentRoute: () => AuthedRouteRoute,
+} as any)
+const AuthedTeamRoute = AuthedTeamRouteImport.update({
+  id: '/team',
+  path: '/team',
   getParentRoute: () => AuthedRouteRoute,
 } as any)
 const AuthEIdRoute = AuthEIdRouteImport.update({
@@ -114,10 +94,30 @@ const AuthEIdRoute = AuthEIdRouteImport.update({
   path: '/e/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthedSettingsSettingsPreferencesRoute =
-  AuthedSettingsSettingsPreferencesRouteImport.update({
-    id: '/preferences',
-    path: '/preferences',
+const AuthedSettingsSettingsRoute = AuthedSettingsSettingsRouteImport.update({
+  id: '/_settings/settings',
+  path: '/settings',
+  getParentRoute: () => AuthedRouteRoute,
+} as any)
+const AuthedEventsIndexRoute = AuthedEventsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthedEventsRoute,
+} as any)
+const AuthedEventsIdRoute = AuthedEventsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => AuthedEventsRoute,
+} as any)
+const AuthedEventsNewRoute = AuthedEventsNewRouteImport.update({
+  id: '/new',
+  path: '/new',
+  getParentRoute: () => AuthedEventsRoute,
+} as any)
+const AuthedSettingsSettingsAccountRoute =
+  AuthedSettingsSettingsAccountRouteImport.update({
+    id: '/account',
+    path: '/account',
     getParentRoute: () => AuthedSettingsSettingsRoute,
   } as any)
 const AuthedSettingsSettingsPaymentRoute =
@@ -126,10 +126,10 @@ const AuthedSettingsSettingsPaymentRoute =
     path: '/payment',
     getParentRoute: () => AuthedSettingsSettingsRoute,
   } as any)
-const AuthedSettingsSettingsAccountRoute =
-  AuthedSettingsSettingsAccountRouteImport.update({
-    id: '/account',
-    path: '/account',
+const AuthedSettingsSettingsPreferencesRoute =
+  AuthedSettingsSettingsPreferencesRouteImport.update({
+    id: '/preferences',
+    path: '/preferences',
     getParentRoute: () => AuthedSettingsSettingsRoute,
   } as any)
 
@@ -275,11 +275,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/discover': {
-      id: '/discover'
-      path: '/discover'
-      fullPath: '/discover'
-      preLoaderRoute: typeof DiscoverRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authed': {
@@ -289,67 +289,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_authed/team': {
-      id: '/_authed/team'
-      path: '/team'
-      fullPath: '/team'
-      preLoaderRoute: typeof AuthedTeamRouteImport
-      parentRoute: typeof AuthedRouteRoute
-    }
-    '/_authed/stats': {
-      id: '/_authed/stats'
-      path: '/stats'
-      fullPath: '/stats'
-      preLoaderRoute: typeof AuthedStatsRouteImport
-      parentRoute: typeof AuthedRouteRoute
-    }
-    '/_authed/profile': {
-      id: '/_authed/profile'
-      path: '/profile'
-      fullPath: '/profile'
-      preLoaderRoute: typeof AuthedProfileRouteImport
-      parentRoute: typeof AuthedRouteRoute
-    }
-    '/_authed/explore': {
-      id: '/_authed/explore'
-      path: '/explore'
-      fullPath: '/explore'
-      preLoaderRoute: typeof AuthedExploreRouteImport
-      parentRoute: typeof AuthedRouteRoute
-    }
-    '/_authed/events': {
-      id: '/_authed/events'
-      path: '/events'
-      fullPath: '/events'
-      preLoaderRoute: typeof AuthedEventsRouteImport
-      parentRoute: typeof AuthedRouteRoute
-    }
-    '/_authed/analytics': {
-      id: '/_authed/analytics'
-      path: '/analytics'
-      fullPath: '/analytics'
-      preLoaderRoute: typeof AuthedAnalyticsRouteImport
-      parentRoute: typeof AuthedRouteRoute
-    }
-    '/_auth/verify_code': {
-      id: '/_auth/verify_code'
-      path: '/verify_code'
-      fullPath: '/verify_code'
-      preLoaderRoute: typeof AuthVerify_codeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_auth/signup': {
-      id: '/_auth/signup'
-      path: '/signup'
-      fullPath: '/signup'
-      preLoaderRoute: typeof AuthSignupRouteImport
+    '/discover': {
+      id: '/discover'
+      path: '/discover'
+      fullPath: '/discover'
+      preLoaderRoute: typeof DiscoverRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_auth/login': {
@@ -359,32 +303,60 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthLoginRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authed/events/': {
-      id: '/_authed/events/'
-      path: '/'
-      fullPath: '/events/'
-      preLoaderRoute: typeof AuthedEventsIndexRouteImport
-      parentRoute: typeof AuthedEventsRoute
+    '/_auth/signup': {
+      id: '/_auth/signup'
+      path: '/signup'
+      fullPath: '/signup'
+      preLoaderRoute: typeof AuthSignupRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_authed/events/new': {
-      id: '/_authed/events/new'
-      path: '/new'
-      fullPath: '/events/new'
-      preLoaderRoute: typeof AuthedEventsNewRouteImport
-      parentRoute: typeof AuthedEventsRoute
+    '/_auth/verify_code': {
+      id: '/_auth/verify_code'
+      path: '/verify_code'
+      fullPath: '/verify_code'
+      preLoaderRoute: typeof AuthVerify_codeRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_authed/events/$id': {
-      id: '/_authed/events/$id'
-      path: '/$id'
-      fullPath: '/events/$id'
-      preLoaderRoute: typeof AuthedEventsIdRouteImport
-      parentRoute: typeof AuthedEventsRoute
+    '/_authed/analytics': {
+      id: '/_authed/analytics'
+      path: '/analytics'
+      fullPath: '/analytics'
+      preLoaderRoute: typeof AuthedAnalyticsRouteImport
+      parentRoute: typeof AuthedRouteRoute
     }
-    '/_authed/_settings/settings': {
-      id: '/_authed/_settings/settings'
-      path: '/settings'
-      fullPath: '/settings'
-      preLoaderRoute: typeof AuthedSettingsSettingsRouteImport
+    '/_authed/events': {
+      id: '/_authed/events'
+      path: '/events'
+      fullPath: '/events'
+      preLoaderRoute: typeof AuthedEventsRouteImport
+      parentRoute: typeof AuthedRouteRoute
+    }
+    '/_authed/explore': {
+      id: '/_authed/explore'
+      path: '/explore'
+      fullPath: '/explore'
+      preLoaderRoute: typeof AuthedExploreRouteImport
+      parentRoute: typeof AuthedRouteRoute
+    }
+    '/_authed/profile': {
+      id: '/_authed/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof AuthedProfileRouteImport
+      parentRoute: typeof AuthedRouteRoute
+    }
+    '/_authed/stats': {
+      id: '/_authed/stats'
+      path: '/stats'
+      fullPath: '/stats'
+      preLoaderRoute: typeof AuthedStatsRouteImport
+      parentRoute: typeof AuthedRouteRoute
+    }
+    '/_authed/team': {
+      id: '/_authed/team'
+      path: '/team'
+      fullPath: '/team'
+      preLoaderRoute: typeof AuthedTeamRouteImport
       parentRoute: typeof AuthedRouteRoute
     }
     '/_auth/e/$id': {
@@ -394,11 +366,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthEIdRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authed/_settings/settings/preferences': {
-      id: '/_authed/_settings/settings/preferences'
-      path: '/preferences'
-      fullPath: '/settings/preferences'
-      preLoaderRoute: typeof AuthedSettingsSettingsPreferencesRouteImport
+    '/_authed/_settings/settings': {
+      id: '/_authed/_settings/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof AuthedSettingsSettingsRouteImport
+      parentRoute: typeof AuthedRouteRoute
+    }
+    '/_authed/events/': {
+      id: '/_authed/events/'
+      path: '/'
+      fullPath: '/events/'
+      preLoaderRoute: typeof AuthedEventsIndexRouteImport
+      parentRoute: typeof AuthedEventsRoute
+    }
+    '/_authed/events/$id': {
+      id: '/_authed/events/$id'
+      path: '/$id'
+      fullPath: '/events/$id'
+      preLoaderRoute: typeof AuthedEventsIdRouteImport
+      parentRoute: typeof AuthedEventsRoute
+    }
+    '/_authed/events/new': {
+      id: '/_authed/events/new'
+      path: '/new'
+      fullPath: '/events/new'
+      preLoaderRoute: typeof AuthedEventsNewRouteImport
+      parentRoute: typeof AuthedEventsRoute
+    }
+    '/_authed/_settings/settings/account': {
+      id: '/_authed/_settings/settings/account'
+      path: '/account'
+      fullPath: '/settings/account'
+      preLoaderRoute: typeof AuthedSettingsSettingsAccountRouteImport
       parentRoute: typeof AuthedSettingsSettingsRoute
     }
     '/_authed/_settings/settings/payment': {
@@ -408,11 +408,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthedSettingsSettingsPaymentRouteImport
       parentRoute: typeof AuthedSettingsSettingsRoute
     }
-    '/_authed/_settings/settings/account': {
-      id: '/_authed/_settings/settings/account'
-      path: '/account'
-      fullPath: '/settings/account'
-      preLoaderRoute: typeof AuthedSettingsSettingsAccountRouteImport
+    '/_authed/_settings/settings/preferences': {
+      id: '/_authed/_settings/settings/preferences'
+      path: '/preferences'
+      fullPath: '/settings/preferences'
+      preLoaderRoute: typeof AuthedSettingsSettingsPreferencesRouteImport
       parentRoute: typeof AuthedSettingsSettingsRoute
     }
   }
