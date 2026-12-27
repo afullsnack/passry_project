@@ -1,8 +1,4 @@
-import {
-  createStartHandler,
-  defaultStreamHandler,
-  createServerEntry as createCoreServerEntry,
-} from '@tanstack/react-start/server'
+import { createStartHandler, defaultStreamHandler, createServerEntry } from '@tanstack/react-start/server'
 import type { Register } from '@tanstack/react-router'
 import type { RequestHandler } from '@tanstack/react-start/server'
 
@@ -11,7 +7,7 @@ const startFetch = createStartHandler(defaultStreamHandler)
 export type ServerEntry = { fetch: RequestHandler<Register> }
 
 export const createServerEntry: (entry: ServerEntry) => ServerEntry =
-  createCoreServerEntry<Register>
+  createServerEntry
 
 function redirectWwwToApex(request: Request): Response | undefined {
   const url = new URL(request.url)
