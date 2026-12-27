@@ -5,6 +5,7 @@ import { useAppTheme } from "@/utils/useAppTheme"
 import { PressableIcon } from "../Icon"
 import { Text } from "../Text"
 import { TextField } from "../TextField"
+import { router } from "expo-router"
 
 const backgroundImage = require("../../../assets/images/home-hero.png")
 
@@ -16,16 +17,26 @@ export default function ExploreStickyHeader({ logo }: { logo: ImageURISource }) 
       <ImageBackground source={backgroundImage} style={$backgroundImageStyle}>
         <View style={themed($stickyBarStyle)}>
           <AutoImage source={logo} style={$passryLogoTextStyle} resizeMode="cover" />
-          <View style={{ flexDirection: "row", gap: 10 }}>
+          <View style={{ flexDirection: "row", justifyContent: "center", gap: 10 }}>
             <PressableIcon
               icon="notification"
               size={theme.spacing.xl}
-              style={{ tintColor: "white" }}
+              style={{ tintColor: "#FFFFFF" }}
             />
             <PressableIcon
-              icon="theme-toggle"
-              size={theme.spacing.xl}
+              icon="settings"
+              size={theme.spacing.md}
               style={{ tintColor: "white" }}
+              onPress={() => router.push("/(main)/settings/account")}
+              containerStyle={{
+                width: theme.spacing.xl,
+                height: theme.spacing.xl,
+                borderRadius: 99999,
+                alignItems: "center",
+                justifyContent: "center",
+                backgroundColor: "rgba(255, 255, 255, .3)",
+                padding: theme.spacing.sm,
+              }}
             />
           </View>
         </View>
@@ -68,8 +79,6 @@ const $stickyBarStyle: ThemedStyle<ViewStyle> = () => ({
 const $stickyContainerStyle: ThemedStyle<ViewStyle> = ({ colors }) => ({
   backgroundColor: colors.background,
   maxHeight: 200,
-  borderWidth: 1,
-  borderColor: colors.border,
 })
 
 const $textInputStyle: ThemedStyle<ViewStyle> = ({ spacing }) => ({
