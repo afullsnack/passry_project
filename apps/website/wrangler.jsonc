@@ -15,10 +15,10 @@
     "directory": "dist/client"
   },
   // Rsbuild already bundles the server; upload its chunks as-is.
-  "no_bundle": true,
-  "find_additional_modules": true,
-  "base_dir": "dist/server",
-  "rules": [{ "type": "ESModule", "globs": ["**/*.js"] }],
+  // "no_bundle": true,
+  // "find_additional_modules": true,
+  // "base_dir": "dist/server",
+  // "rules": [{ "type": "ESModule", "globs": ["**/*.js"] }],
   "preview_urls": true,
 
   "env": {
