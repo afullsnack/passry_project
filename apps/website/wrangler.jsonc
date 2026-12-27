@@ -1,8 +1,8 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "website",
-  "main": "dist/server/index.js",
-  "compatibility_date": "2026-10-01",
+  "main": "@tanstack/react-start/server-entry",
+  "compatibility_date": "2026-12-27",
   "compatibility_flags": ["nodejs_compat"],
   "observability": {
     "enabled": true
@@ -11,18 +11,10 @@
   "vars": {
     "NODE_ENV": "production"
   },
-  "assets": {
-    "directory": "dist/client"
-  },
-  // Rsbuild already bundles the server; upload its chunks as-is.
-  // "no_bundle": true,
-  // "find_additional_modules": true,
-  // "base_dir": "dist/server",
-  // "rules": [{ "type": "ESModule", "globs": ["**/*.js"] }],
   "preview_urls": true,
 
   "env": {
-    // ---------- staging → staging.coinmonie.com ----------
+    // ---------- staging → staging.passry.com ----------
     "staging": {
       "name": "website-staging",
       "routes": [
@@ -42,7 +34,7 @@
 
     // ---------- production → passry.com ----------
     // www is a Workers route (not a custom domain) so Wrangler does not
-    // overwrite existing DNS. The Worker 301s www → apex.
+    // overwrite existing DNS. Global request middleware 301s www → apex.
     "production": {
       "name": "website-production",
       "routes": [
