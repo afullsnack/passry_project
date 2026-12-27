@@ -9,10 +9,10 @@
   },
   "keep_vars": true,
   "vars": {
-    "NODE_ENV": "production",
+    "NODE_ENV": "production"
   },
   "assets": {
-    "directory": "dist/client",
+    "directory": "dist/client"
   },
   // Rsbuild already bundles the server; upload its chunks as-is.
   "no_bundle": true,
