@@ -1,0 +1,60 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "website",
+  "main": "dist/server/index.js",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+  },
+  "keep_vars": true,
+  "vars": {
+    "NODE_ENV": "production",
+  },
+  "assets": {
+    "directory": "dist/client",
+  },
+  // Rsbuild already bundles the server; upload its chunks as-is.
+  "no_bundle": true,
+  "find_additional_modules": true,
+  "base_dir": "dist/server",
+  "rules": [{ "type": "ESModule", "globs": ["**/*.js"] }],
+  "preview_urls": true,
+
+  "env": {
+    // ---------- staging → staging.coinmonie.com ----------
+    "staging": {
+      "name": "website-staging",
+      "routes": [
+        {
+          "pattern": "staging.passry.com",
+          "custom_domain": true,
+          "previews_enabled": true,
+        },
+      ],
+      "vars": {
+        "ENVIRONMENT": "staging",
+        "NODE_ENV": "staging",
+        "PLUNK_API_URL": "https://next-api.useplunk.com",
+        "BETTER_AUTH_URL": "https://staging.passry.com"
+      },
+    },
+
+    // ---------- production → passry.com ----------
+    // www is a Workers route (not a custom domain) so Wrangler does not
+    // overwrite existing DNS. The Worker 301s www → apex.
+    "production": {
+      "name": "website-production",
+      "routes": [
+        { "pattern": "passry.com", "custom_domain": true },
+        { "pattern": "www.passry.com/*", "zone_name": "passry.com" }
+      ],
+      "vars": {
+        "ENVIRONMENT": "production",
+        "NODE_ENV": "production",
+        "PLUNK_API_URL": "https://next-api.useplunk.com",
+        "BETTER_AUTH_URL": "https://passry.com"
+      }
+    }
+  }
+}
