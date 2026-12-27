@@ -1,11 +1,13 @@
 import { defineConfig } from 'vite'
 import { tanstackStart } from '@tanstack/react-start/plugin/vite'
+import { cloudflare } from '@cloudflare/vite-plugin'
 import viteTsConfigPaths from 'vite-tsconfig-paths'
 import tailwindcss from '@tailwindcss/vite'
 import viteReact from '@vitejs/plugin-react'
 
 const config = defineConfig({
   plugins: [
+    cloudflare({ viteEnvironment: { name: 'ssr' } }),
     viteTsConfigPaths({
       projects: ['./tsconfig.json'],
     }),
@@ -13,23 +15,6 @@ const config = defineConfig({
     tanstackStart(),
     viteReact(),
   ],
-  build: {
-    rollupOptions: {
-      input: {
-        index: './index.html',
-      },
-    },
-  },
-  environments: {
-    server: {
-      build: {
-        rollupOptions: {
-          input: './src/server.ts',
-        },
-        ssr: true,
-      },
-    },
-  },
 })
 
 export default config

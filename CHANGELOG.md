@@ -19,12 +19,17 @@ All notable changes to the Passry project are documented here. This file serves 
 
 ## [Unreleased]
 
+### Feat: Website TanStack Start + Cloudflare Vite deploy (Implemented)
+- `apps/website` — Removed SPA-era `index.html`, `src/client.tsx`, and `src/server.ts`. Start now uses its built-in client/server entries (`@tanstack/react-start/server-entry`).
+- `apps/website/vite.config.ts` — Cloudflare Vite plugin (`viteEnvironment: { name: 'ssr' }`) before `tanstackStart()`, Vite 8.
+- `apps/website/wrangler.jsonc` — `main` set to `@tanstack/react-start/server-entry`; dropped `dist/server` / `dist/client` asset paths (plugin-generated deploy config).
+- `apps/website/src/start.ts` — Global www → apex 301 plus CSRF middleware.
+- `apps/website/src/router.tsx` — `@tanstack/react-router-ssr-query` instead of frozen `react-router-with-query`.
+- Packages: `@tanstack/react-start` ^1.170.3, Vite ^8.4.6, `@cloudflare/vite-plugin` 1.72.4 (still reads `wrangler.jsonc`; v2 requires `cloudflare.config.ts`), Wrangler ^4.177.0, Vitest ^5.1.2.
+
 ### Fix: Website build & TanStack upgrade (Implemented)
-- `apps/website` — Fixed build failure caused by missing `index.html` entry point. Created `apps/website/index.html` and `apps/website/src/client.tsx` using the new TanStack Start v1.170+ `StartClient` component pattern (replaces deprecated `createClient`).
 - Updated all `@tanstack` packages to latest: `react-start` ^1.170.3, `react-router` ^1.172.1, `react-query` ^5.108.11, `react-query-devtools` ^5.108.11, `react-router-devtools` ^1.167.7, `router-plugin` ^1.170.3, `react-form` ^1.33.6, `react-table` ^9.3.8, `react-store` ^0.11.4, `store` ^0.11.3, `table-core` ^9.3.8, `eslint-config` ^0.5.0.
 - `apps/website/src/components/data-table.tsx` — Migrated from TanStack Table v8 to v9 API: `useReactTable` → `useTable`, `getCoreRowModel` → `createCoreRowModel`, `getFilteredRowModel` → `createFilteredRowModel`, `getPaginationRowModel` → `createPaginatedRowModel`, `getSortedRowModel` → `createSortedRowModel`, `getFacetedRowModel` → `createFacetedRowModel`, `getFacetedUniqueValues` → `createFacetedUniqueValues`. Row model factories imported from `@tanstack/table-core` instead of `@tanstack/react-table`.
-- `apps/website/src/server.ts` — Updated to use current `@tanstack/react-start/server` exports (`createStartHandler`, `defaultStreamHandler`, `createServerEntry`).
-- `apps/website/vite.config.ts` — Configured Vite environments for SSR with dedicated `server` entry (`src/server.ts`) using `build.environments.server`.
 - Typecheck: clean. Build: client + SSR both pass.
 
 ### Phase 1 — Foundation Packages + App Scaffolding (Implemented)
