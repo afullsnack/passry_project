@@ -5,7 +5,7 @@
   "compatibility_date": "2026-10-01",
   "compatibility_flags": ["nodejs_compat"],
   "observability": {
-    "enabled": true,
+    "enabled": true
   },
   "keep_vars": true,
   "vars": {
@@ -29,15 +29,15 @@
         {
           "pattern": "staging.passry.com",
           "custom_domain": true,
-          "previews_enabled": true,
-        },
+          "previews_enabled": true
+        }
       ],
       "vars": {
         "ENVIRONMENT": "staging",
         "NODE_ENV": "staging",
         "PLUNK_API_URL": "https://next-api.useplunk.com",
         "BETTER_AUTH_URL": "https://staging.passry.com"
-      },
+      }
     },
 
     // ---------- production → passry.com ----------
