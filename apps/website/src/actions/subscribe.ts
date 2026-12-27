@@ -5,12 +5,13 @@ import { createServerFn } from "@tanstack/react-start"
 export const subscribe = createServerFn({
     method: 'POST',
 })
-    .inputValidator((data: {
+    .validator((data: {
         email: string;
         subscribed: boolean
         data?: Record<string, any> }) => data
     )
     .handler(async ({ data: functionData }) => {
+        console.log('functionData', functionData);
         return {}
         // const { email, subscribed, data } = functionData
         // const response = await fetch(`${env.PLUNK_API_URL}/track`, {
