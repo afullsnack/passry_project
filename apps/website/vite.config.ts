@@ -1,19 +1,25 @@
 import { defineConfig } from 'vite'
 import { tanstackStart } from '@tanstack/react-start/plugin/vite'
-import { cloudflare } from '@cloudflare/vite-plugin'
-import viteTsConfigPaths from 'vite-tsconfig-paths'
 import tailwindcss from '@tailwindcss/vite'
-import viteReact from '@vitejs/plugin-react'
+import babel from '@rolldown/plugin-babel'
+import viteReact, {reactCompilerPreset} from '@vitejs/plugin-react'
 
 const config = defineConfig({
+	resolve: {
+    tsconfigPaths: true,
+    alias: {
+      tslib: 'tslib/tslib.es6.mjs',
+    },
+  },
+  ssr: {
+    noExternal: [/@better-auth\/passkey/],
+    external: ['cloudflare:workers'],
+  },
   plugins: [
-    cloudflare({ viteEnvironment: { name: 'ssr' } }),
-    viteTsConfigPaths({
-      projects: ['./tsconfig.json'],
-    }),
     tailwindcss(),
     tanstackStart(),
-    viteReact(),
+		viteReact(),
+    babel({ presets: [reactCompilerPreset()] }),
   ],
 })
 
