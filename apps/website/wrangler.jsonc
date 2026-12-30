@@ -21,7 +21,7 @@
         {
           "pattern": "staging.passry.com",
           "custom_domain": true,
-          "previews_enabled": true
+          "previews_enabled": false
         }
       ],
       "vars": {
@@ -38,7 +38,7 @@
     "production": {
       "name": "website-production",
       "routes": [
-        { "pattern": "passry.com", "custom_domain": true },
+        { "pattern": "passry.com", "custom_domain": true, "previews_enabled": false },
         { "pattern": "www.passry.com/*", "zone_name": "passry.com" }
       ],
       "vars": {
