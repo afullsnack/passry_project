@@ -19,6 +19,29 @@ All notable changes to the Passry project are documented here. This file serves 
 
 ## [Unreleased]
 
+### Feat: Passry logo primary colors (Implemented)
+- `apps/website/src/assets/PASSRY_Logo.png` — Sampled the wordmark fill `#06e9ed` and derived deep teal `#03696b`, ink `#071416`, and cyan paper neutrals from it.
+- `apps/website/src/styles.css:19` — Swapped shadcn primary, accent, ring, light, and dark tokens to the logo cyan palette.
+- `apps/website/src/components/marketing/sketchbook.tsx:31` — Motif fills now use Passry cyan.
+- `apps/website/src/components/marketing/newsletter.tsx:27` — Waitlist callout uses deep teal with cyan action.
+- `apps/website/src/components/marketing/open-markets.tsx:17` — Night markets scene uses cyan-black surfaces.
+- `DESIGN.md:19` — Brand and accent tables now record the logo-derived Passry palette.
+
+### Feat: Marketing landing page from DESIGN.md (Implemented)
+- `DESIGN.md` — Adopted as the project style guide going forward: sage paper, Figtree/Inter, lemon accent, olive ink, 1140px wrap.
+- `apps/website/src/styles.css:19` — Mapped DESIGN.md tokens onto shadcn CSS variables for light and dark themes; added sage-paper, chapter-wash, night-field, device-rim, and lifted-metric utilities.
+- `apps/website/src/routes/__root.tsx:54` — Loaded Figtree 500 and Inter 400/500; updated default SEO copy for tickets, storefronts, and markets.
+- `apps/website/src/components/marketing/masthead.tsx:24` — Fixed 68px glass masthead with section links, theme toggle, and mobile Sheet menu.
+- `apps/website/src/components/marketing/hero-slider.tsx:61` — Ticket-stub carousel for ticketing, storefront, and prediction markets, using existing app mock assets.
+- `apps/website/src/components/marketing/featured-events.tsx:16` — Featured events with venue, tickets left, and ticket price.
+- `apps/website/src/components/marketing/featured-products.tsx:16` — Featured products with merchant and market labels.
+- `apps/website/src/components/marketing/open-markets.tsx:15` — Open markets with volume, bets, Yes/No prices, and estimated payout.
+- `apps/website/src/routes/index.tsx:18` — Landing flow: hero slider, events, products, markets, how it works, testimonials, FAQ, download, waitlist, closing, footer.
+- `apps/website/src/routes/discover.tsx:1` — Restyled `/discover` to the same masthead, event cards, and footer.
+- `apps/website/src/components/ui/accordion.tsx:1` — Added shadcn Accordion for FAQ; import uses `@/lib/utils`.
+- `apps/website/src/components/theme-toggle.tsx:1` — Theme menu items grouped; light/dark/system toggle remains in the masthead.
+- `apps/website/src/lib/marketing-data.ts:1` — Example events, products, markets, testimonials, and FAQ copy.
+
 ### Feat: Website TanStack Start + Cloudflare Vite deploy (Implemented)
 - `apps/website` — Removed SPA-era `index.html`, `src/client.tsx`, and `src/server.ts`. Start now uses its built-in client/server entries (`@tanstack/react-start/server-entry`).
 - `apps/website/vite.config.ts` — Cloudflare Vite plugin (`viteEnvironment: { name: 'ssr' }`) before `tanstackStart()`, Vite 8.

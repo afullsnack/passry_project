@@ -41,15 +41,28 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
       ...seo({
         title: 'Passry - One app, All access',
         description:
-          'Passry is an all inclusive app for event organizers, and attendees.',
+          'Passry is one app for event tickets, merchant storefronts, and live prediction markets.',
         image: `https://passry.com/${ogLogo}`,
-        keywords: 'events,organizers,users,lu.ma,event website,passry',
+        keywords: 'events,tickets,storefront,prediction markets,passry',
       }),
     ],
     links: [
       {
         rel: 'stylesheet',
         href: appCss,
+      },
+      {
+        rel: 'preconnect',
+        href: 'https://fonts.googleapis.com',
+      },
+      {
+        rel: 'preconnect',
+        href: 'https://fonts.gstatic.com',
+        crossOrigin: 'anonymous',
+      },
+      {
+        rel: 'stylesheet',
+        href: 'https://fonts.googleapis.com/css2?family=Figtree:wght@500&family=Inter:wght@400;500&display=swap',
       },
       {
         rel: 'icon',

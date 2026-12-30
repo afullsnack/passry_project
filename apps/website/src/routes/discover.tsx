@@ -1,9 +1,21 @@
-import { Button } from '@/components/ui/button'
-import { Card, CardContent } from '@/components/ui/card'
-import { seo } from '@/lib/utils'
-import { createFileRoute, useSearch } from '@tanstack/react-router'
 import { MapPin } from 'lucide-react'
-import z from 'zod'
+import { createFileRoute, useSearch } from '@tanstack/react-router'
+import { z } from 'zod'
+import appMock from '@/assets/app-mock-about.png?url'
+import { Masthead } from '@/components/marketing/masthead'
+import { SiteFooter } from '@/components/marketing/closing'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card'
+import { featuredEvents } from '@/lib/marketing-data'
+import { seo } from '@/lib/utils'
 
 export const Route = createFileRoute('/discover')({
   head: () => ({
@@ -28,94 +40,68 @@ export const Route = createFileRoute('/discover')({
   }),
 })
 
-const events = [
-  {
-    id: 1,
-    title: 'Startup Pitch Battle',
-    date: 'Sept 5, 2025',
-    image: '/placeholder-ek0po.png',
-    className: 'bg-gradient-to-br from-slate-800 to-slate-900',
-  },
-  {
-    id: 2,
-    title: 'Afro Music Night',
-    date: 'Oct 3, 2025',
-    price: '₦5,000',
-    location: 'Lagos',
-    image: '/afro-concert-silhouettes.png',
-    className: 'bg-gradient-to-br from-red-600 to-orange-700',
-    hasButton: true,
-  },
-  {
-    id: 3,
-    title: 'December Joyful Sound',
-    date: 'Dec 28, 2025',
-    image: '/microphone-soundwaves.png',
-    className: 'bg-gradient-to-br from-blue-600 to-teal-600',
-  },
-]
 function RouteComponent() {
-  const { q, filter } = useSearch({ from: '/discover' })
-  console.log('Search and filter params', q, filter)
+  const { q } = useSearch({ from: '/discover' })
 
   return (
-    <section className="py-16 px-4 bg-gray-50">
-      <div className="max-w-7xl mx-auto">
-        <h2 className="text-3xl md:text-4xl text-balance font-bold text-center text-gray-900 mb-12">
-          Don't Miss These Upcoming Events
-        </h2>
+    <div className="min-h-screen text-foreground">
+      <Masthead />
+      <main className="wrap pt-[112px] pb-20">
+        <p className="mb-3.5 flex items-center gap-3 text-[11px] tracking-[0.12em] text-muted-foreground uppercase">
+          <span className="h-px w-8 bg-border" />
+          Discover
+        </p>
+        <h1 className="font-display max-w-[16ch] text-[clamp(32px,4.1vw,52px)] leading-[1.02] tracking-[-0.028em]">
+          Upcoming events and their tickets.
+        </h1>
+        <p className="mt-4 max-w-xl text-[clamp(15px,1.25vw,17px)] leading-[1.65] text-muted-foreground">
+          {q
+            ? `Showing example listings for “${q}”.`
+            : 'These cards are example events for the marketing site. Each listing shows the date, venue, and ticket price.'}
+        </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {events.map((event) => (
+        <div className="mt-10 grid gap-4 md:grid-cols-3">
+          {featuredEvents.map((event) => (
             <Card
               key={event.id}
-              className="overflow-hidden rounded-2xl border-0 shadow-lg hover:shadow-xl transition-shadow duration-300 p-0"
+              className="gap-0 overflow-hidden rounded-[24px] border-border bg-card py-0 shadow-none"
             >
-              <CardContent className="p-0 h-full">
-                <div className={`relative h-64 ${event.className}`}>
-                  <img
-                    src={event.image || '/placeholder.svg'}
-                    alt={event.title}
-                    className="object-cover mix-blend-overlay opacity-80"
-                  />
-                  <div className="absolute inset-0 bg-black/20" />
-
-                  <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
-                    <h3 className="text-xl font-bold mb-2">{event.title}</h3>
-                    <p className="text-sm opacity-90 mb-3">{event.date}</p>
-
-                    <div className="flex w-full items-center justify-between">
-                      {event.price && event.location && (
-                        <div className="flex items-center gap-4 mb-4">
-                          <div className="flex items-center gap-1">
-                            <span className="text-sm font-semibold">
-                              {event.price}
-                            </span>
-                          </div>
-                          <div className="flex items-center gap-1">
-                            <MapPin className="w-4 h-4" />
-                            <span className="text-sm">{event.location}</span>
-                          </div>
-                        </div>
-                      )}
-
-                      {event.hasButton && (
-                        <Button
-                          variant="secondary"
-                          size="sm"
-                          className="bg-white text-gray-900 hover:bg-gray-100"
-                        >
-                          Get Ticket
-                        </Button>
-                      )}
-                    </div>
-                  </div>
-                </div>
+              <div className="relative h-44 overflow-hidden bg-mist">
+                <img
+                  src={appMock}
+                  alt=""
+                  className="h-full w-full object-cover object-top opacity-90"
+                />
+                <Badge className="absolute top-4 left-4" variant="secondary">
+                  {event.category}
+                </Badge>
+              </div>
+              <CardHeader className="gap-2 px-5 pt-5">
+                <CardTitle className="font-display text-[22px] leading-[1.2] font-medium">
+                  {event.title}
+                </CardTitle>
+                <CardDescription className="text-[15px] leading-[1.5]">
+                  {event.date}
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="flex flex-col gap-2 px-5 pt-3 text-[14px] text-muted-foreground">
+                <p className="flex items-center gap-2">
+                  <MapPin />
+                  {event.venue}
+                </p>
+                <p>{event.ticketsLeft}</p>
               </CardContent>
+              <CardFooter className="justify-between px-5 pt-4 pb-5">
+                <p className="font-display text-[22px] tracking-[-0.03em]">
+                  {event.price}
+                </p>
+                <Button className="rounded-full">Get ticket</Button>
+              </CardFooter>
             </Card>
           ))}
         </div>
-      </div>
-    </section>
+      </main>
+      <SiteFooter />
+    </div>
   )
 }
