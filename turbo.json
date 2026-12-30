@@ -15,7 +15,8 @@
         "^build"
       ],
       "outputs": [
-        "dist/**"
+        "dist/**",
+        ".output/**"
       ]
     },
     "start": {

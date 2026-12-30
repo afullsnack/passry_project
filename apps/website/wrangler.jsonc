@@ -12,7 +12,7 @@
     "NODE_ENV": "production",
   },
   "assets": {
-    "directory": ".output/public",
+    "directory": ".output/client",
   },
   "preview_urls": true,
   "routes": [

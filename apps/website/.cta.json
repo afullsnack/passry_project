@@ -1,5 +1,5 @@
 {
-  "projectName": "passry_web",
+  "projectName": "website",
   "mode": "file-router",
   "typescript": true,
   "tailwind": true,
@@ -11,6 +11,7 @@
     "eslint",
     "form",
     "shadcn",
+    "compilter",
     "start",
     "store",
     "t3env",
