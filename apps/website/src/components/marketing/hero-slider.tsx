@@ -130,7 +130,7 @@ export function HeroSlider() {
               >
                 <article
                   className={cn(
-                    'grid overflow-hidden rounded-[24px] bg-stone pb-12 grid-cols-[88px_1fr] md:grid-cols-none',
+                    'grid grid-cols-1 overflow-hidden rounded-[24px] bg-stone pb-12 md:grid-cols-none',
                     index === current ? 'opacity-100' : 'opacity-60',
                   )}
                 >
@@ -140,7 +140,7 @@ export function HeroSlider() {
                     </p>
                   </div>*/}
                   <div className="grid gap-6 p-5 md:grid-cols-[1fr_220px] md:p-7 lg:grid-cols-[1fr_260px]">
-                    <div className="flex flex-col gap-4 text-left">
+                    <div className="flex flex-col gap-4 text-left w-full">
                       <Badge variant="secondary">{slide.eyebrow}</Badge>
                       <h2 className="font-display text-[clamp(28px,3vw,40px)] leading-[1.02] tracking-[-0.03em]">
                         {slide.title}<br/>
