@@ -5,13 +5,24 @@
   "compatibility_date": "2026-12-27",
   "compatibility_flags": ["nodejs_compat"],
   "observability": {
-    "enabled": true
+    "enabled": true,
   },
   "keep_vars": true,
   "vars": {
-    "NODE_ENV": "production"
+    "NODE_ENV": "production",
+  },
+  "assets": {
+    "directory": ".output/public",
   },
   "preview_urls": true,
+  "routes": [
+    {
+      "pattern": "preview.passry.com",
+      "custom_domain": true,
+      "previews_enabled": true,
+      "enabled": false,
+    },
+  ],
 
   "env": {
     // ---------- staging → staging.passry.com ----------
@@ -21,15 +32,15 @@
         {
           "pattern": "staging.passry.com",
           "custom_domain": true,
-          "previews_enabled": false
-        }
+          "previews_enabled": false,
+        },
       ],
       "vars": {
         "ENVIRONMENT": "staging",
         "NODE_ENV": "staging",
         "PLUNK_API_URL": "https://next-api.useplunk.com",
-        "BETTER_AUTH_URL": "https://staging.passry.com"
-      }
+        "BETTER_AUTH_URL": "https://staging.passry.com",
+      },
     },
 
     // ---------- production → passry.com ----------
@@ -38,15 +49,19 @@
     "production": {
       "name": "website-production",
       "routes": [
-        { "pattern": "passry.com", "custom_domain": true, "previews_enabled": false },
-        { "pattern": "www.passry.com/*", "zone_name": "passry.com" }
+        {
+          "pattern": "passry.com",
+          "custom_domain": true,
+          "previews_enabled": false,
+        },
+        { "pattern": "www.passry.com/*", "zone_name": "passry.com" },
       ],
       "vars": {
         "ENVIRONMENT": "production",
         "NODE_ENV": "production",
         "PLUNK_API_URL": "https://next-api.useplunk.com",
-        "BETTER_AUTH_URL": "https://passry.com"
-      }
-    }
-  }
+        "BETTER_AUTH_URL": "https://passry.com",
+      },
+    },
+  },
 }
