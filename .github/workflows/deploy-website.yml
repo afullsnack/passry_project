@@ -55,10 +55,12 @@ jobs:
 
       - name: Build
         working-directory: apps/website
+        env:
+          NITRO_PRESET: cloudflare_module
         run: pnpm build
 
       - name: Push runtime secrets to the Worker
-        working-directory: apps/website
+        working-directory: apps/website/.output
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
