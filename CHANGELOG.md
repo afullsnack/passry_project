@@ -19,6 +19,10 @@ All notable changes to the Passry project are documented here. This file serves 
 
 ## [Unreleased]
 
+### Feat: Website favicon crop (Implemented)
+- `apps/website/src/routes/__root.tsx:65` — Favicon uses cropped `PASSRY_Favicon.svg` with `sizes: '32x32'`; comments document viewBox zoom.
+- `apps/website/src/assets/PASSRY_Favicon.svg:1` — Crop of `PASSRY_LogoMark.svg` via `viewBox="887 31 308 442"` so the mark fills the tab.
+
 ### Feat: Website Vite build output to `.output` (Implemented)
 - `apps/website/vite.config.ts:8` — Set `build.outDir` to `.output` so TanStack Start writes `.output/client` and `.output/server`.
 - `apps/website/wrangler.jsonc:15` — Point Worker assets at `.output/client`.

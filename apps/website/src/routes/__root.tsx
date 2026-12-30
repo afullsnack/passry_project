@@ -6,8 +6,6 @@ import {
 } from '@tanstack/react-router'
 // import { TanStackRouterDevtools } from '@tanstack/react-router-devtools'
 
-// import Header from '../components/Header'
-
 import TanStackQueryLayout from '../integrations/tanstack-query/layout.tsx'
 
 import ogLogo from '@/assets/PASSRY_Logo.png?url'
@@ -20,7 +18,7 @@ import { ThemeProvider } from '@/components/theme-provider.tsx'
 
 import NiceModal from '@ebay/nice-modal-react'
 
-import FaviconLogoMark from '@/assets/PASSRY_LogoMark.svg?url'
+import FaviconLogoMark from '@/assets/PASSRY_Favicon.svg?url'
 import { Toaster } from '@/components/ui/sonner.tsx'
 import { seo } from '@/lib/utils.ts'
 
@@ -64,9 +62,13 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
         rel: 'stylesheet',
         href: 'https://fonts.googleapis.com/css2?family=Figtree:wght@500&family=Inter:wght@400;500&display=swap',
       },
+      // Tab icons ignore CSS/width on this link. Zoom by editing PASSRY_Favicon.svg
+      // viewBox (x y w h). Smaller viewBox = bigger mark; larger = more padding.
+      // Current crop: "887 31 308 442" (the mark on the 2000×488 LogoMark canvas).
       {
         rel: 'icon',
         type: 'image/svg+xml',
+        sizes: '32x32',
         href: FaviconLogoMark,
       },
     ],
@@ -74,10 +76,9 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 
   component: () => (
     <RootDocument>
-      {/* <Header /> */}
 
       <Outlet />
-      {/* <TanStackRouterDevtools /> */}
+       {/*<TanStackRouterDevtools /> */}
       <Toaster />
       <TanStackQueryLayout />
     </RootDocument>
