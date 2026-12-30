@@ -6,9 +6,6 @@ import babel from '@rolldown/plugin-babel'
 import viteReact, {reactCompilerPreset} from '@vitejs/plugin-react'
 
 const config = defineConfig({
-  // build: {
-  //   outDir: '.output',
-  // },
 	resolve: {
     tsconfigPaths: true,
     alias: {
@@ -22,8 +19,7 @@ const config = defineConfig({
 	plugins: [
 		nitro({
 			hooks: {
-				build() { console.log(`[website]: Build on its way 🚀`)},
-				compiled() { console.log(`[website]: Compiled! 💥`)}
+				compiled() { console.log(`[website]: Compiled! 🚀`)}
 			}
 		}),
     tailwindcss(),
