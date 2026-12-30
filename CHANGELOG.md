@@ -19,6 +19,9 @@ All notable changes to the Passry project are documented here. This file serves 
 
 ## [Unreleased]
 
+### Fix: Hero slide grid on mobile (Implemented)
+- `apps/website/src/components/marketing/hero-slider.tsx:133` — Drop leftover `grid-cols-[88px_1fr]` on the slide article so copy and image use full width on mobile; `md:grid-cols-none` is unchanged for desktop.
+
 ### Feat: Website favicon crop (Implemented)
 - `apps/website/src/routes/__root.tsx:65` — Favicon uses cropped `PASSRY_Favicon.svg` with `sizes: '32x32'`; comments document viewBox zoom.
 - `apps/website/src/assets/PASSRY_Favicon.svg:1` — Crop of `PASSRY_LogoMark.svg` via `viewBox="887 31 308 442"` so the mark fills the tab.
