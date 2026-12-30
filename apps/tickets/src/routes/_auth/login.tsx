@@ -1,57 +1,77 @@
-import { createFileRoute, useNavigate, Link } from '@tanstack/react-router'
-import { Button, Input, Label } from '@passry/ui'
-import { toast } from 'sonner'
-import { client } from '@/lib/api-client'
+import { SignInForm } from '@/components/blocks/signin-form'
+import { Container, Main, Section } from '@/components/craft'
+import { Link, createFileRoute, useRouter } from '@tanstack/react-router'
+
+import logoMark from '@/assets/PASSRY_Logo_TextMark.svg'
+import { useSession } from '@/hooks/session'
 
 export const Route = createFileRoute('/_auth/login')({
-  component: RouteComponent,
+  component: Login,
 })
 
-function RouteComponent() {
-  const navigate = useNavigate()
+function Login() {
+  const router = useRouter()
+  const { data: session } = useSession()
 
-  const handleLogin = async (e: Event) => {
-    e.preventDefault()
-    const form = e.target as HTMLFormElement
-    const formData = new FormData(form)
+  console.log('Session in login', session)
 
-    try {
-      await client.auth.login({
-        email: formData.get('email') as string,
-        password: formData.get('password') as string,
-      })
-      toast.success('Logged in successfully')
-      navigate({ to: '/events' })
-    } catch (error: any) {
-      toast.error(error.message || 'Login failed')
-    }
+  if (session) {
+    router.navigate({ to: '/explore' })
   }
 
   return (
-    <div className="flex items-center justify-center min-h-screen p-4">
-      <div className="max-w-md w-full space-y-6">
-        <div>
-          <h1 className="text-2xl font-bold">Welcome back</h1>
-          <p className="text-muted-foreground">Sign in to your account</p>
-        </div>
-        <form onSubmit={handleLogin} className="space-y-4">
-          <div className="space-y-2">
-            <Label>Email</Label>
-            <Input type="email" name="email" required className="w-full" />
+    <Main>
+      <Section className="!w-full !mx-0 !p-0 min-h-screen flex">
+        <Container className="hidden lg:flex lg:w-1/2 relative">
+          <div
+            className="w-full bg-gradient-to-br from-slate-700 via-slate-800 to-slate-900 relative overflow-hidden"
+            style={{
+              backgroundImage: "url('/images/hero-bg.png')",
+              backgroundSize: 'cover',
+              backgroundPosition: 'center',
+            }}
+          >
+            {/* Overlay */}
+            <div className="absolute inset-0 bg-slate-900/60  z-[1]" />
+
+            {/* Logo */}
+            <div className="absolute top-8 left-8 z-20">
+              <Link to="/">
+                <div className="text-2xl font-bold text-cyan-400">PASSRY</div>
+              </Link>
+            </div>
+
+            {/* Content */}
+            <div className="relative z-10 flex flex-col justify-center items-center h-full px-12 text-center">
+              <h1 className="text-4xl font-bold text-white mb-6">
+                Find Events That Inspire you
+              </h1>
+              <p className="text-lg text-gray-300 max-w-md leading-relaxed">
+                From music shows to conferences, explore events happening around
+                you, and never miss a moment.
+              </p>
+
+              {/* Pagination dots */}
+              <div className="flex space-x-2 mt-12">
+                <div className="w-2 h-2 bg-white rounded-full"></div>
+                <div className="w-2 h-2 bg-white/50 rounded-full"></div>
+                <div className="w-2 h-2 bg-white/50 rounded-full"></div>
+              </div>
+            </div>
           </div>
-          <div className="space-y-2">
-            <Label>Password</Label>
-            <Input type="password" name="password" required className="w-full" />
+        </Container>
+        <Container className="w-full lg:w-1/2 flex">
+          <div className="w-full max-w-md mx-auto flex flex-col justify-center px-6 py-12">
+            {/* Mobile logo */}
+            <div className="lg:hidden text-center mb-8">
+              <div className="lg:hidden grid justify-center mb-8">
+                <img src={logoMark} className="object-cover w-32" />
+              </div>
+            </div>
+            <SignInForm />
           </div>
-          <Button type="submit" className="w-full">Sign in</Button>
-        </form>
-        <p className="text-center text-sm">
-          Don't have an account?{' '}
-          <Link to="/_auth/signup" className="text-primary underline">
-            Sign up
-          </Link>
-        </p>
-      </div>
-    </div>
+        </Container>
+      </Section>
+    </Main>
   )
 }
