@@ -5,6 +5,9 @@ import babel from '@rolldown/plugin-babel'
 import viteReact, {reactCompilerPreset} from '@vitejs/plugin-react'
 
 const config = defineConfig({
+  build: {
+    outDir: '.output',
+  },
 	resolve: {
     tsconfigPaths: true,
     alias: {

@@ -19,6 +19,11 @@ All notable changes to the Passry project are documented here. This file serves 
 
 ## [Unreleased]
 
+### Feat: Website Vite build output to `.output` (Implemented)
+- `apps/website/vite.config.ts:8` — Set `build.outDir` to `.output` so TanStack Start writes `.output/client` and `.output/server`.
+- `apps/website/wrangler.jsonc:15` — Point Worker assets at `.output/client`.
+- `turbo.json:18` — Cache `.output/**` for website builds.
+
 ### Feat: Passry logo primary colors (Implemented)
 - `apps/website/src/assets/PASSRY_Logo.png` — Sampled the wordmark fill `#06e9ed` and derived deep teal `#03696b`, ink `#071416`, and cyan paper neutrals from it.
 - `apps/website/src/styles.css:19` — Swapped shadcn primary, accent, ring, light, and dark tokens to the logo cyan palette.
