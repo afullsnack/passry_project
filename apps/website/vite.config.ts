@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite'
 import { tanstackStart } from '@tanstack/react-start/plugin/vite'
+import {nitro} from "nitro/vite";
 import tailwindcss from '@tailwindcss/vite'
 import babel from '@rolldown/plugin-babel'
 import viteReact, {reactCompilerPreset} from '@vitejs/plugin-react'
@@ -18,7 +19,13 @@ const config = defineConfig({
     noExternal: [/@better-auth\/passkey/],
     external: ['cloudflare:workers'],
   },
-  plugins: [
+	plugins: [
+		nitro({
+			hooks: {
+				build() { console.log(`[website]: Build on its way 🚀`)},
+				compiled() { console.log(`[website]: Compiled! 💥`)}
+			}
+		}),
     tailwindcss(),
     tanstackStart(),
 		viteReact(),
